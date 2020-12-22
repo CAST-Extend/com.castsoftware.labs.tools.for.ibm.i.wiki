@@ -1,0 +1,124 @@
+Welcome to the com.castsoftware.labs.tools.for.ibm.i wiki!
+>Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.        
+The extension is published under GNU LGPL v3 open source license
+
+# Table of content
+- [Introduction](#introduction)
+- [In what situation should you install this extension?](#situation)
+- [CAST AIP versions compatibility](#AIPcompatibility)
+- [Supported DBMS servers](#SupportedDBMS)
+- [Configuration instructions](#Configuration)
+- [Operation instructions](#Operation)
+   - [Source preparation and analysis configuration instructions](#preparation)
+   - [Analysis processing](#Analysis)
+   - [Checks to be performed upon analysis](#Checks)
+- [What results can you expect?](#expect)
+   - [List of custom objects](#objects)
+   - [List of links between custom objects](#links)
+   - [Sample graphical view in Enlighten](#graphical)
+   - [List of quality rules](#rules)
+- [Known issues](#KnownIssues)
+- [Limitations and potential enhancements](#Limitations)
+- [Release Notes](#RN)
+
+<a name="introduction"></a>
+# Introduction 
+This extension tooling for application running on IBM i, especially when COBOL is involved.   
+
+<a name="situation"></a>
+# In what situation should you install this extension?
+When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too.    
+
+
+<a name="AIPcompatibility"></a>
+# CAST AIP versions compatibility
+
+This extension is compatible with all AIP versions 8.3.3 and above. And will be also in future versions.   
+It has been tested with AIP 8.3.29.   
+It relies on Extension SDK.
+
+<a name="SupportedDBMS"></a>
+# Supported DBMS servers
+
+This extension is compatible with the following DBMS servers (hosting the Analysis Service):
+
+| CAST AIP release       | CSS3 and 4 | Oracle | Microsoft |
+| -----------------------|:----:|:------:|:--------: |
+| All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)   |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)    | 
+
+
+<a name="Configuration"></a>
+# Configuration instructions
+
+Once registered, this extension is integrated to the normal process of CAST analysis.
+
+This configuration is not plug-and-play.
+Create a dependency between the 2 Analysis Units : RPG analysis unit calls the Mainframe Analysis Unit COBOL programs as follow:   
+
+screen-shot dependency TOBE
+
+<a name="Operation"></a>
+# Operation instructions
+
+<a name="preparation"></a>
+## Source preparation and analysis configuration instructions
+none.        
+Perform a normal Mainframe Analyzers analysis for the COBOL part.
+Perform a normal IBM RPG analysis (Product extension) for the CL400 and DDS400 part.
+
+<a name="Analysis"></a>
+## Analysis processing
+
+Analysis will be conducted as follow:       
+At End of analysis (Mainframe analyzer and RPG Universal Analyzer) + any other analysis unit, the Extension point End Application is launched.
+There the com.castsoftware.labs.tools.foribm.i extension will link CL and called COBOL programs, as well as COBOL File links and DDS400  objects of same name.
+
+<a name="Checks"></a>
+## Checks to be performed upon analysis
+
+As for any analysis, the following checks must be performed in order to ensure correct results:       
+* Check the logs described below:   
+Application Extension log : check for any syntax error   (Python Traceback) 
+     this log is stored in Log folder, along with the RPG and Mainframe jobs logs 
+
+
+<a name="expect"></a>
+# What results can you expect?
+New links will be created.
+
+<a name="links"></a>
+## List of links between custom objects
+| link type       | Caller type     | Callee type     | Comment                                                         | 
+| ----------------|:----------------|:----------------|:----------------------------------------------------------------|
+| matchLink       | COBOL Program  |  DDS400 LF and PF |  Match link (X) is used since caller and callee are the same object                |
+| useLink         | CL400 Program  |  COBOL Program    |  Created as unsure link (to be reviewed in DLM) by a dependency to be set manually |
+
+<a name="graphical"></a>
+## Sample graphical view in Enlighten
+
+
+
+<a name="rules"></a>
+## List of quality rules
+none
+
+
+<a name="KnownIssues"></a>
+# Known issues
+
+- none
+
+<a name="Limitations"></a>
+# Limitations and potential enhancements
+
+- CL to COBOL : Pattern for CALL MY_LIB/MY_PROG not supported by standard dependency ?
+- COBOL to DDS400 : other types of files (Printer file ?) not supported  
+
+<a name="RN"></a>
+# Release Notes
+
+## Version 1.0.0 Release Notes
+* Initial version   
+
+## Version 1.1.0 Release Notes
+future version placeholder   
