@@ -27,7 +27,9 @@ This extension tooling for application running on IBM i, especially when COBOL i
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too.    
+When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too. 
+Sample source code delivery:   
+![Sample COBOL , CL and DDS400 source code delivered](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/source_files_delivered.png)
 
 
 <a name="AIPcompatibility"></a>
@@ -62,9 +64,12 @@ screen-shot dependency TOBE
 
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
-none.        
-Perform a normal Mainframe Analyzers analysis for the COBOL part.
-Perform a normal IBM RPG analysis (Product extension) for the CL400 and DDS400 part.
+
+1. Add manually a dependency from RPG analysis unit to Mainframe analysis unit.
+![Manual dependency set for External link engine](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/CL%20to%20MAINFRAME%20dependency.png)
+     
+2. Perform a normal Mainframe Analyzers analysis for the COBOL part.
+3. Perform a normal IBM RPG Analyzer analysis (Product extension) for the CL400 and DDS400 part.
 
 <a name="Analysis"></a>
 ## Analysis processing
@@ -81,6 +86,11 @@ As for any analysis, the following checks must be performed in order to ensure c
 Application Extension log : check for any syntax error   (Python Traceback) 
      this log is stored in Log folder, along with the RPG and Mainframe jobs logs 
 
+Application Extension log location (when run from CMS):
+![CMS execute Analysis task dialog](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/Run_analysis_pointer_to_log.png)
+
+![Sample log with correct execution and links found](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/ApplicationExtensions_log_OK.png)
+
 
 <a name="expect"></a>
 # What results can you expect?
@@ -96,6 +106,7 @@ New links will be created.
 <a name="graphical"></a>
 ## Sample graphical view in Enlighten
 
+![Sample graphical view showing the CL to COBOL link (Use) and COBOL to DDS400 links (Match)](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/E2E%20view%20with%203%20metamodels.png)
 
 
 <a name="rules"></a>
