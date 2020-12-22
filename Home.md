@@ -27,7 +27,7 @@ This extension tooling for application running on IBM i, especially when COBOL i
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too. 
+When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too.  
 Sample source code delivery:   
 ![Sample COBOL , CL and DDS400 source code delivered](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/source_files_delivered.png)
 
@@ -52,12 +52,13 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 <a name="Configuration"></a>
 # Configuration instructions
 
-Once registered, this extension is integrated to the normal process of CAST analysis.
+Once registered, this extension is integrated to the normal process of CAST analysis.  
 
-This configuration is not plug-and-play.
+This configuration is not plug-and-play.  
 Create a dependency between the 2 Analysis Units : RPG analysis unit calls the Mainframe Analysis Unit COBOL programs as follow:   
 
-screen-shot dependency TOBE
+Add manually a dependency from RPG analysis unit to Mainframe analysis unit.   
+![Manual dependency set for External link engine](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/CL%20to%20MAINFRAME%20dependency.png)
 
 <a name="Operation"></a>
 # Operation instructions
@@ -65,11 +66,8 @@ screen-shot dependency TOBE
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
 
-1. Add manually a dependency from RPG analysis unit to Mainframe analysis unit.
-![Manual dependency set for External link engine](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/CL%20to%20MAINFRAME%20dependency.png)
-     
-2. Perform a normal Mainframe Analyzers analysis for the COBOL part.
-3. Perform a normal IBM RPG Analyzer analysis (Product extension) for the CL400 and DDS400 part.
+Perform a normal Mainframe Analyzers analysis for the COBOL part.   
+Perform a normal IBM RPG Analyzer analysis (Product extension) for the CL400 and DDS400 part.   
 
 <a name="Analysis"></a>
 ## Analysis processing
