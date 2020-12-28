@@ -130,4 +130,8 @@ none
 * Initial version   
 
 ## Version 1.1.0 Release Notes
+* Added CLOC IBM i configuration : all file extensions of IBM RPG Analyzer and COBOL ones are recognized   
+* Powershell script to count all file extensions recursively (usefull to control the file extensions delivered).   
+
+## Version 1.2.0 Release Notes
 future version placeholder   
