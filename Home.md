@@ -120,8 +120,9 @@ none
 <a name="Limitations"></a>
 # Limitations and potential enhancements
 
-- CL to COBOL : Pattern for CALL MY_LIB/MY_PROG not supported by standard dependency ?
-- COBOL to DDS400 : other types of files (Printer file ?) not supported  
+- CL to COBOL : Pattern for CALL MY_LIB/MY_PROG not supported by standard dependency ? TO BE INVESTIGATED
+      However, a assured Calllink would be better than the unsure Uselink created by RPG AU to Mainframe AU dependency  
+- COBOL to DDS400 : other types of files (Printer file not supported in v1.1.0 --> TO DO in next release.   
 
 <a name="RN"></a>
 # Release Notes
