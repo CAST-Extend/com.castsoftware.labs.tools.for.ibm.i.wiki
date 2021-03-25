@@ -115,7 +115,7 @@ none
 <a name="KnownIssues"></a>
 # Known issues
 
-- none
+- The CLOC report, in Release 1.1.0, does identify commented code for RPG400. Consider this is code.    
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements
