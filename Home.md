@@ -115,7 +115,8 @@ none
 <a name="KnownIssues"></a>
 # Known issues
 
-- The CLOC report, in Release 1.1.0, does identify commented code for RPG400. Consider this is code.    
+- The CLOC report does identify **a lot of commented code, especailly for RPG400 and CL400**. Consider this is code.    
+this is a known limitation from CLOC tool : See [Limitations](http://cloc.sourceforge.net/#Limitations).  
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements
