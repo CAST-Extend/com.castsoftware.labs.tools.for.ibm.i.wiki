@@ -117,6 +117,7 @@ none
 
 - The CLOC report does identify **a lot of commented code, especially for RPG400 and CL400**. Consider this is code, and so make the sum comment + code to have an idea of the size of the code.   
 This is a known limitation from CLOC tool itself : See [Limitations](http://cloc.sourceforge.net/#Limitations).  
+Limitation persists even after addition of new command line parameter `--strip-str-comments` with cloc-1.88. It gives same LoC count as current config.      
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements
