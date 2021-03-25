@@ -115,8 +115,8 @@ none
 <a name="KnownIssues"></a>
 # Known issues
 
-- The CLOC report does identify **a lot of commented code, especailly for RPG400 and CL400**. Consider this is code.    
-this is a known limitation from CLOC tool : See [Limitations](http://cloc.sourceforge.net/#Limitations).  
+- The CLOC report does identify **a lot of commented code, especially for RPG400 and CL400**. Consider this is code, and so make the sum comment + code to have an idea of the size of the code.   
+This is a known limitation from CLOC tool itself : See [Limitations](http://cloc.sourceforge.net/#Limitations).  
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements
