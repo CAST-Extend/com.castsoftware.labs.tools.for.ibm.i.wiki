@@ -138,10 +138,10 @@ Limitation persists even after addition of new command line parameter `--strip-s
 * Added CLOC IBM i configuration : all file extensions of IBM RPG Analyzer and COBOL ones are recognized   
 
 ## Version 1.2.0 Release Notes
-* Brings a patch for RPG400 Language Pattern XML file of 2.0.7. It fixes a number of import issues in CALL links and CRUD links identification.   
-* * RPG-706 - RPG400 - Missing accessLink for traditional CRUD statement with Search arg. Regression versus RG300 parsing.
-* * RPG-703 - RPG400 : missing callTransacLink to subroutine for CASxx (Conditionally Invoke Subroutine)
-* * RPG-661 and RPG-677 - RPG400: Missing all AccessLink for Operations (chain, delete, reade, readpe, setgt, setll) using a List of Key Fields as Search argument
+* Brings a patch for RPG400 Language Pattern XML file of 2.0.7. It fixes a number of import issues in CALL links and CRUD links identification.    
+  * RPG-706 - RPG400 - Missing accessLink for traditional CRUD statement with Search arg. Regression versus RG300 parsing.  
+  * RPG-703 - RPG400 : missing callTransacLink to subroutine for CASxx (Conditionally Invoke Subroutine)  
+  * RPG-661 and RPG-677 - RPG400: Missing all AccessLink for Operations (chain, delete, reade, readpe, setgt, setll) using a List of Key Fields as Search argument  
 
 ## Version 1.3.0 Release Notes
 future version placeholder   
