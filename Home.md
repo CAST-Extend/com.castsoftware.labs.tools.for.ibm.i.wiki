@@ -23,20 +23,21 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This extension tooling for application running on IBM i, especially when COBOL is involved.   
+This extension provides tooling for application running on IBM i, especially when RPG, COBOL and DDS are involved.   
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too.  
+a) When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too.  
 Sample source code delivery:   
-![Sample COBOL , CL and DDS400 source code delivered](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/source_files_delivered.png)
+![Sample COBOL , CL and DDS400 source code delivered](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/source_files_delivered.png)   
+b) When your application contains RPG IV source code, and willing to capture more links than official release 2.0.6 and 2.0.7.   The provided patch fixes for several critical issues related to link creation.    
 
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
 
 This extension is compatible with all AIP versions 8.3.3 and above. And will be also in future versions.   
-It has been tested with AIP 8.3.29.   
+It has been tested with AIP 8.3.29 and AIP 8.3.33.   
 It relies on Extension SDK.
 
 <a name="SupportedDBMS"></a>
@@ -44,7 +45,7 @@ It relies on Extension SDK.
 
 This extension is compatible with the following DBMS servers (hosting the Analysis Service):
 
-| CAST AIP release       | CSS3 and 4 | Oracle | Microsoft |
+| CAST AIP release       | CSS 3 | CSS 4| PostgreSQL 10+ on Linux|
 | -----------------------|:----:|:------:|:--------: |
 | All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)   |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)    | 
 
@@ -54,11 +55,14 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 
 Once registered, this extension is integrated to the normal process of CAST analysis.  
 
-This configuration is not plug-and-play.  
-Create a dependency between the 2 Analysis Units : RPG analysis unit calls the Mainframe Analysis Unit COBOL programs as follow:   
+This configuration is not plug-and-play. 
+For CL to COBOL links create a dependency between the 2 Analysis Units : RPG Analyzers (5 metamodels) analysis unit calls the Mainframe Analysis Unit COBOL programs as follow:   
 
 Add manually a dependency from RPG analysis unit to Mainframe analysis unit.   
 ![Manual dependency set for External link engine](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/CL%20to%20MAINFRAME%20dependency.png)
+
+For COBOL to DDS links, this is automatic (does not require a dependency).      
+For RPG patch installation, **copy** the file `RPG400LanguagePattern.xml` delivered in `com.castsoftware.labs.tools.for.ibm.i\9. RPG Analyzers patches\2.0.8-beta3` to `C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.rpg.2.0.7\Configuration\Languages\RPG400`   .
 
 <a name="Operation"></a>
 # Operation instructions
@@ -73,7 +77,7 @@ Perform a normal IBM RPG Analyzer analysis (Product extension) for the CL400 and
 ## Analysis processing
 
 Analysis will be conducted as follow:       
-At End of analysis (Mainframe analyzer and RPG Universal Analyzer) + any other analysis unit, the Extension point End Application is launched.
+At End of analysis (Mainframe analyzer and RPG Universal Analyzer + any other analysis unit will have already run), the Extension point End Application is launched.   
 There the com.castsoftware.labs.tools.foribm.i extension will link CL and called COBOL programs, as well as COBOL File links and DDS400  objects of same name.
 
 <a name="Checks"></a>
