@@ -149,5 +149,11 @@ Limitation persists even after addition of new command line parameter `--strip-s
   * RPG-706 - RPG400 - Missing accessLink for traditional CRUD statement with Search arg. Regression versus RG300 parsing. 
 
 ## Version 1.3.0 Release Notes
+* Brings a patch for RPG300 Language Pattern XML file + RPG300 Information Tracking; Benefit : better link resolution in RPG300 UA profile.   
+  * RPG-647 - RPG300 : missing callTransacLink to subroutine for CASxx (Conditionally Invoke Subroutine)
+  * RPG-650 - RPG300 File Disc mixup - tons of wrong AccessLinks - must keep the scope local
+  * RPG-695 - CL400: missing link to WRCLISPDF for CALL PGM(&BIBPRO/WRCLISPDF) - regexp fixed
+
+## Version 1.4.0 Release Notes
 future version placeholder   
 * Powershell script to count all file extensions recursively (usefull to control the file extensions delivered).   
