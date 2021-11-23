@@ -38,6 +38,8 @@ b) When your application contains RPG IV source code, and willing to capture mor
 
 This extension is compatible with all AIP versions 8.3.3 and above. And will be also in future versions.   
 It has been tested with AIP 8.3.29 and AIP 8.3.33.   
+It is compatible with **RPG Analyzers 2.0.x**
+It is _not yet compatible RPG Analyzers 3.1.x_, because the LF and PF and now managed by SQL Analyzer, leading to different object types (Db2 for i Table and Db2 for i View).
 It relies on Extension SDK.
 
 <a name="SupportedDBMS"></a>
