@@ -113,7 +113,7 @@ New links will be created.
 ![Sample graphical view showing the CL to COBOL link (Use) and COBOL to DDS400 links (Match)](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/E2E%20view%20with%203%20metamodels.png)
 
 The extension is responsible for the useLink (U) from CL400 Program to COBOL Program (top of graphical view).
-It also creates the matchLink (X) from COBOL Program to DDS400 LF and PF (top of graphical view).
+It also creates the matchLink (X) from COBOL Program to DDS400 LF and PF (bottom of graphical view).
 
 <a name="rules"></a>
 ## List of quality rules
@@ -133,6 +133,7 @@ Limitation persists even after addition of new command line parameter `--strip-s
 - CL to COBOL : Pattern for CALL MY_LIB/MY_PROG not supported by standard dependency ? TO BE INVESTIGATED
       However, a assured Calllink would be better than the unsure Uselink created by RPG AU to Mainframe AU dependency  
 - COBOL to DDS400 : other types of files (Printer file not supported in v1.1.0 --> TO DO in next release.   
+- SQL Analyzer objects : when using RPG Analyzer 3.1 branch, the SQL Analyzer must be used for DDS/DDL analysis: support it.  
 
 <a name="RN"></a>
 # Release Notes
