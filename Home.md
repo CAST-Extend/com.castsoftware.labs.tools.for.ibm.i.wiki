@@ -158,5 +158,9 @@ Limitation persists even after addition of new command line parameter `--strip-s
   * RPG-695 - CL400: missing link to WRCLISPDF for CALL PGM(&BIBPRO/WRCLISPDF) - regexp fixed
 
 ## Version 1.4.0 Release Notes
-future version placeholder   
+KO for Download
 * Powershell script to count all file extensions recursively (usefull to control the file extensions delivered).   
+
+## Version 1.4.2 Release Notes
+* Fix previous issue preventing correct Download / Installation of release 1.2.0 till 1.4.1 : removed ALL features but the linking.   
+* Adapted to SQL Analyzer object types for COBOL to DDS (analyzed by SQL Analyer) linking.  
