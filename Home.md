@@ -133,7 +133,8 @@ Limitation persists even after addition of new command line parameter `--strip-s
 - CL to COBOL : Pattern for CALL MY_LIB/MY_PROG not supported by standard dependency ? TO BE INVESTIGATED
       However, a assured Calllink would be better than the unsure Uselink created by RPG AU to Mainframe AU dependency  
 - COBOL to DDS400 : other types of files (Printer file not supported in v1.1.0 --> TO DO in next release.   
-- SQL Analyzer objects : when using RPG Analyzer 3.1 branch, the SQL Analyzer must be used for DDS/DDL analysis: support it.  
+- SQL Analyzer objects : when using RPG Analyzer 3.1 branch, the SQL Analyzer must be used for DDS/DDL analysis: supported since Version 1.4.2     
+- Add bookmark to the link created : create_link('matchLink', cobol_FileLink, lf_or_pf)  allow now a last parameter : Bookmark   
 
 <a name="RN"></a>
 # Release Notes
